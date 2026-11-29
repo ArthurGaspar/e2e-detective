@@ -1,6 +1,50 @@
 {
- "updatedAt": "2026-11-29T07:20:06.148Z",
+ "updatedAt": "2026-11-29T17:46:28.954Z",
  "cases": [
+  {
+   "_id": "20261129T174600Z-8600p-4",
+   "runId": "20261129T174600Z-8600p",
+   "openedAt": "2026-11-29T17:46:28.930Z",
+   "test": "detective signs in and sees the case board",
+   "verdict": "environment",
+   "confidence": 0.983,
+   "truth": "environment",
+   "reported": false,
+   "healable": false
+  },
+  {
+   "_id": "20261129T174600Z-8600p-3",
+   "runId": "20261129T174600Z-8600p",
+   "openedAt": "2026-11-29T17:46:28.930Z",
+   "test": "close a solved case",
+   "verdict": "real_bug",
+   "confidence": 0.977,
+   "truth": "real_bug",
+   "reported": false,
+   "healable": true
+  },
+  {
+   "_id": "20261129T174600Z-8600p-2",
+   "runId": "20261129T174600Z-8600p",
+   "openedAt": "2026-11-29T17:46:28.930Z",
+   "test": "add evidence",
+   "verdict": "environment",
+   "confidence": 0.985,
+   "truth": "environment",
+   "reported": false,
+   "healable": false
+  },
+  {
+   "_id": "20261129T174600Z-8600p-1",
+   "runId": "20261129T174600Z-8600p",
+   "openedAt": "2026-11-29T17:46:28.930Z",
+   "test": "accuse the right suspect",
+   "verdict": "flaky",
+   "confidence": 0.973,
+   "truth": "flaky",
+   "reported": false,
+   "healable": true
+  },
   {
    "_id": "20261129T071938Z-qc3tlo-3",
    "runId": "20261129T071938Z-qc3tlo",
@@ -4161,6 +4205,14 @@
   }
  ],
  "runs": [
+  {
+   "_id": "20261129T174600Z-8600p",
+   "startedAt": "2026-11-29T17:46:00.899Z",
+   "trigger": "schedule",
+   "passed": 1,
+   "failed": 4,
+   "flaky": 0
+  },
   {
    "_id": "20261129T071938Z-qc3tlo",
    "startedAt": "2026-11-29T07:19:38.582Z",
