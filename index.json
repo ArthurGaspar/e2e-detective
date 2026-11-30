@@ -1,6 +1,28 @@
 {
- "updatedAt": "2026-11-30T00:07:12.618Z",
+ "updatedAt": "2026-11-30T08:10:50.299Z",
  "cases": [
+  {
+   "_id": "20261130T081035Z-5cgbpa-2",
+   "runId": "20261130T081035Z-5cgbpa",
+   "openedAt": "2026-11-30T08:10:50.285Z",
+   "test": "detective signs in and sees the case board",
+   "verdict": "outdated_test",
+   "confidence": 0.913,
+   "truth": "outdated_test",
+   "reported": false,
+   "healable": false
+  },
+  {
+   "_id": "20261130T081035Z-5cgbpa-1",
+   "runId": "20261130T081035Z-5cgbpa",
+   "openedAt": "2026-11-30T08:10:50.285Z",
+   "test": "close a solved case",
+   "verdict": "outdated_test",
+   "confidence": 0.913,
+   "truth": "outdated_test",
+   "reported": false,
+   "healable": false
+  },
   {
    "_id": "20261129T174600Z-8600p-4",
    "runId": "20261129T174600Z-8600p",
@@ -4205,6 +4227,14 @@
   }
  ],
  "runs": [
+  {
+   "_id": "20261130T081035Z-5cgbpa",
+   "startedAt": "2026-11-30T08:10:35.219Z",
+   "trigger": "schedule",
+   "passed": 3,
+   "failed": 2,
+   "flaky": 0
+  },
   {
    "_id": "20261130T000707Z-amdzik",
    "startedAt": "2026-11-30T00:07:07.695Z",
