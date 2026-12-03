@@ -1,6 +1,28 @@
 {
- "updatedAt": "2026-12-02T15:09:29.331Z",
+ "updatedAt": "2026-12-03T17:17:12.003Z",
  "cases": [
+  {
+   "_id": "20261203T171654Z-j1jj3o-2",
+   "runId": "20261203T171654Z-j1jj3o",
+   "openedAt": "2026-12-03T17:17:11.989Z",
+   "test": "detective signs in and sees the case board",
+   "verdict": "outdated_test",
+   "confidence": 0.915,
+   "truth": "outdated_test",
+   "reported": false,
+   "healable": false
+  },
+  {
+   "_id": "20261203T171654Z-j1jj3o-1",
+   "runId": "20261203T171654Z-j1jj3o",
+   "openedAt": "2026-12-03T17:17:11.989Z",
+   "test": "close a solved case",
+   "verdict": "flaky",
+   "confidence": 0.947,
+   "truth": "flaky",
+   "reported": false,
+   "healable": false
+  },
   {
    "_id": "20261202T150911Z-tw7god-2",
    "runId": "20261202T150911Z-tw7god",
@@ -4293,6 +4315,14 @@
   }
  ],
  "runs": [
+  {
+   "_id": "20261203T171654Z-j1jj3o",
+   "startedAt": "2026-12-03T17:16:54.764Z",
+   "trigger": "schedule",
+   "passed": 3,
+   "failed": 2,
+   "flaky": 0
+  },
   {
    "_id": "20261202T150911Z-tw7god",
    "startedAt": "2026-12-02T15:09:11.891Z",
