@@ -1,6 +1,17 @@
 {
- "updatedAt": "2026-12-03T17:17:12.003Z",
+ "updatedAt": "2026-12-04T09:39:18.909Z",
  "cases": [
+  {
+   "_id": "20261204T093905Z-io38cj-1",
+   "runId": "20261204T093905Z-io38cj",
+   "openedAt": "2026-12-04T09:39:18.892Z",
+   "test": "accuse the right suspect",
+   "verdict": "outdated_test",
+   "confidence": 0.948,
+   "truth": "outdated_test",
+   "reported": false,
+   "healable": true
+  },
   {
    "_id": "20261203T171654Z-j1jj3o-2",
    "runId": "20261203T171654Z-j1jj3o",
@@ -4315,6 +4326,14 @@
   }
  ],
  "runs": [
+  {
+   "_id": "20261204T093905Z-io38cj",
+   "startedAt": "2026-12-04T09:39:05.532Z",
+   "trigger": "schedule",
+   "passed": 4,
+   "failed": 1,
+   "flaky": 0
+  },
   {
    "_id": "20261203T171654Z-j1jj3o",
    "startedAt": "2026-12-03T17:16:54.764Z",
