@@ -1,6 +1,28 @@
 {
- "updatedAt": "2026-12-05T11:52:02.280Z",
+ "updatedAt": "2026-12-05T20:25:53.264Z",
  "cases": [
+  {
+   "_id": "20261205T202538Z-ffigww-2",
+   "runId": "20261205T202538Z-ffigww",
+   "openedAt": "2026-12-05T20:25:53.241Z",
+   "test": "open a case file",
+   "verdict": "outdated_test",
+   "confidence": 0.965,
+   "truth": "outdated_test",
+   "reported": false,
+   "healable": true
+  },
+  {
+   "_id": "20261205T202538Z-ffigww-1",
+   "runId": "20261205T202538Z-ffigww",
+   "openedAt": "2026-12-05T20:25:53.241Z",
+   "test": "add evidence",
+   "verdict": "environment",
+   "confidence": 0.985,
+   "truth": "environment",
+   "reported": false,
+   "healable": false
+  },
   {
    "_id": "20261205T115147Z-6isevh-1",
    "runId": "20261205T115147Z-6isevh",
@@ -4381,6 +4403,14 @@
   }
  ],
  "runs": [
+  {
+   "_id": "20261205T202538Z-ffigww",
+   "startedAt": "2026-12-05T20:25:38.047Z",
+   "trigger": "schedule",
+   "passed": 3,
+   "failed": 2,
+   "flaky": 0
+  },
   {
    "_id": "20261205T115147Z-6isevh",
    "startedAt": "2026-12-05T11:51:47.522Z",
