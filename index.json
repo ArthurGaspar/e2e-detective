@@ -1,6 +1,17 @@
 {
- "updatedAt": "2026-12-04T20:46:33.499Z",
+ "updatedAt": "2026-12-05T02:54:24.888Z",
  "cases": [
+  {
+   "_id": "20261205T025409Z-8uebr2-1",
+   "runId": "20261205T025409Z-8uebr2",
+   "openedAt": "2026-12-05T02:54:24.874Z",
+   "test": "open a case file",
+   "verdict": "environment",
+   "confidence": 0.985,
+   "truth": "environment",
+   "reported": false,
+   "healable": false
+  },
   {
    "_id": "20261204T204606Z-ip4o50-3",
    "runId": "20261204T204606Z-ip4o50",
@@ -4359,6 +4370,14 @@
   }
  ],
  "runs": [
+  {
+   "_id": "20261205T025409Z-8uebr2",
+   "startedAt": "2026-12-05T02:54:09.058Z",
+   "trigger": "schedule",
+   "passed": 4,
+   "failed": 1,
+   "flaky": 0
+  },
   {
    "_id": "20261204T204606Z-ip4o50",
    "startedAt": "2026-12-04T20:46:06.676Z",
