@@ -1,6 +1,17 @@
 {
- "updatedAt": "2026-12-06T11:48:31.449Z",
+ "updatedAt": "2026-12-06T20:27:38.116Z",
  "cases": [
+  {
+   "_id": "20261206T202723Z-ewafxm-1",
+   "runId": "20261206T202723Z-ewafxm",
+   "openedAt": "2026-12-06T20:27:38.098Z",
+   "test": "detective signs in and sees the case board",
+   "verdict": "environment",
+   "confidence": 0.983,
+   "truth": "environment",
+   "reported": false,
+   "healable": false
+  },
   {
    "_id": "20261206T021944Z-2fg83t-1",
    "runId": "20261206T021944Z-2fg83t",
@@ -4389,20 +4400,17 @@
    "truth": "outdated_test",
    "reported": false,
    "healable": false
-  },
-  {
-   "_id": "20261026T201535Z-26ah13-2",
-   "runId": "20261026T201535Z-26ah13",
-   "openedAt": "2026-10-26T20:15:54.007Z",
-   "test": "add evidence",
-   "verdict": "outdated_test",
-   "confidence": 1,
-   "truth": "outdated_test",
-   "reported": false,
-   "healable": true
   }
  ],
  "runs": [
+  {
+   "_id": "20261206T202723Z-ewafxm",
+   "startedAt": "2026-12-06T20:27:23.051Z",
+   "trigger": "schedule",
+   "passed": 4,
+   "failed": 1,
+   "flaky": 0
+  },
   {
    "_id": "20261206T114826Z-4tof6w",
    "startedAt": "2026-12-06T11:48:26.995Z",
