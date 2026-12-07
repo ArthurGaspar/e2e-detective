@@ -1,6 +1,39 @@
 {
- "updatedAt": "2026-12-07T13:14:54.945Z",
+ "updatedAt": "2026-12-07T23:07:25.006Z",
  "cases": [
+  {
+   "_id": "20261207T230656Z-xz86np-3",
+   "runId": "20261207T230656Z-xz86np",
+   "openedAt": "2026-12-07T23:07:24.981Z",
+   "test": "open a case file",
+   "verdict": "flaky",
+   "confidence": 0.964,
+   "truth": "flaky",
+   "reported": false,
+   "healable": false
+  },
+  {
+   "_id": "20261207T230656Z-xz86np-2",
+   "runId": "20261207T230656Z-xz86np",
+   "openedAt": "2026-12-07T23:07:24.981Z",
+   "test": "close a solved case",
+   "verdict": "real_bug",
+   "confidence": 0.974,
+   "truth": "real_bug",
+   "reported": false,
+   "healable": true
+  },
+  {
+   "_id": "20261207T230656Z-xz86np-1",
+   "runId": "20261207T230656Z-xz86np",
+   "openedAt": "2026-12-07T23:07:24.981Z",
+   "test": "accuse the right suspect",
+   "verdict": "environment",
+   "confidence": 0.985,
+   "truth": "environment",
+   "reported": false,
+   "healable": false
+  },
   {
    "_id": "20261207T131426Z-mw9k2z-4",
    "runId": "20261207T131426Z-mw9k2z",
@@ -4367,42 +4400,17 @@
    "truth": "environment",
    "reported": false,
    "healable": false
-  },
-  {
-   "_id": "20261026T201742Z-cunbmj-2",
-   "runId": "20261026T201742Z-cunbmj",
-   "openedAt": "2026-10-26T20:18:01.812Z",
-   "test": "close a solved case",
-   "verdict": "environment",
-   "confidence": 1,
-   "truth": "environment",
-   "reported": false,
-   "healable": false
-  },
-  {
-   "_id": "20261026T201742Z-cunbmj-1",
-   "runId": "20261026T201742Z-cunbmj",
-   "openedAt": "2026-10-26T20:18:01.812Z",
-   "test": "add evidence",
-   "verdict": "outdated_test",
-   "confidence": 1,
-   "truth": "outdated_test",
-   "reported": false,
-   "healable": true
-  },
-  {
-   "_id": "20261026T201724Z-dtw4og-2",
-   "runId": "20261026T201724Z-dtw4og",
-   "openedAt": "2026-10-26T20:17:42.714Z",
-   "test": "close a solved case",
-   "verdict": "real_bug",
-   "confidence": 1,
-   "truth": "outdated_test",
-   "reported": false,
-   "healable": false
   }
  ],
  "runs": [
+  {
+   "_id": "20261207T230656Z-xz86np",
+   "startedAt": "2026-12-07T23:06:56.201Z",
+   "trigger": "workflow_run",
+   "passed": 2,
+   "failed": 3,
+   "flaky": 0
+  },
   {
    "_id": "20261207T131426Z-mw9k2z",
    "startedAt": "2026-12-07T13:14:26.766Z",
