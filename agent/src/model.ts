@@ -5,6 +5,8 @@ import { FEATURES, type FeatureVector, toArray } from "./features";
 export interface Sample {
   features: FeatureVector;
   cause: Cause;
+  /** The test (journey) that produced the failure, for grouped validation. */
+  group?: string;
 }
 
 export interface Model {
@@ -97,20 +99,45 @@ export function evaluate(samples: Sample[], folds = 5, seed = 1): Metrics {
     const j = Math.floor((s / 2 ** 32) * (i + 1));
     [order[i], order[j]] = [order[j], order[i]];
   }
+  const foldOf = new Array<number>(samples.length);
+  order.forEach((sample, position) => (foldOf[sample] = position % folds));
+  return crossValidate(samples, foldOf, folds).metrics;
+}
+
+export interface GroupMetrics extends Metrics {
+  /** Per held-out group: how many samples it had and how many each method got right. */
+  groups: Record<string, { samples: number; correct: number; rulesCorrect: number }>;
+}
+
+/**
+ * Leave-one-group-out validation: each fold holds out every sample of one test,
+ * so the model is scored on a journey it never trained on. Samples without a
+ * group are skipped.
+ */
+export function evaluateByGroup(samples: Sample[]): GroupMetrics {
+  const grouped = samples.filter((s) => s.group);
+  const names = [...new Set(grouped.map((s) => s.group!))].sort();
+  const { metrics, folds } = crossValidate(grouped, grouped.map((s) => names.indexOf(s.group!)), names.length);
+  return { ...metrics, groups: Object.fromEntries(names.map((name, f) => [name, folds[f]])) };
+}
+
+function crossValidate(samples: Sample[], foldOf: number[], folds: number) {
   const k = CAUSES.length;
   const confusion = Array.from({ length: k }, () => new Array<number>(k).fill(0));
+  const perFold = Array.from({ length: folds }, () => ({ samples: 0, correct: 0, rulesCorrect: 0 }));
   let correct = 0;
   let rulesCorrect = 0;
   for (let f = 0; f < folds; f++) {
-    const test = order.filter((_, i) => i % folds === f).map((i) => samples[i]);
-    const trainSet = order.filter((_, i) => i % folds !== f).map((i) => samples[i]);
+    const test = samples.filter((_, i) => foldOf[i] === f);
+    const trainSet = samples.filter((_, i) => foldOf[i] !== f);
     if (!test.length || !trainSet.length) continue;
     const m = train(trainSet);
     for (const s of test) {
       const pred = topCause(predict(m, s.features));
       confusion[CAUSES.indexOf(s.cause)][CAUSES.indexOf(pred)]++;
-      if (pred === s.cause) correct++;
-      if (rulesVerdict(s.features) === s.cause) rulesCorrect++;
+      perFold[f].samples++;
+      if (pred === s.cause) (correct++, perFold[f].correct++);
+      if (rulesVerdict(s.features) === s.cause) (rulesCorrect++, perFold[f].rulesCorrect++);
     }
   }
   const counts = CAUSES.map((c) => samples.filter((s) => s.cause === c).length);
@@ -122,7 +149,7 @@ export function evaluate(samples: Sample[], folds = 5, seed = 1): Metrics {
     }),
   ) as Metrics["perClass"];
   const n = Math.max(1, samples.length);
-  return {
+  const metrics: Metrics = {
     samples: samples.length,
     folds,
     accuracy: correct / n,
@@ -131,4 +158,5 @@ export function evaluate(samples: Sample[], folds = 5, seed = 1): Metrics {
     confusion,
     perClass,
   };
+  return { metrics, folds: perFold };
 }

@@ -4,8 +4,9 @@ import { FEATURES, errorSignature, extractFeatures, inputFromEvidence, type Feat
 import { checkStep, quotedValues, suggest } from "../src/generate";
 import { applyHeal, healLeads, parseLocator, similarity } from "../src/heal";
 import { validateReport } from "../src/investigate";
-import { evaluate, predict, rulesVerdict, topCause, train, type Sample } from "../src/model";
-import { drawScenario, SCENARIOS } from "../src/scenarios";
+import { evaluate, evaluateByGroup, predict, rulesVerdict, topCause, train, type Sample } from "../src/model";
+import { scoreHoldout, type HoldoutRow } from "../src/holdout";
+import { drawScenario, HOLDOUT_SCENARIOS, isHoldout, scenarioById, SCENARIOS } from "../src/scenarios";
 import { rng } from "../src/patrol";
 import type { TestEvidence } from "../src/evidence";
 
@@ -170,6 +171,22 @@ describe("classifier", () => {
     expect(m.confusion.flat().reduce((a, b) => a + b, 0)).toBe(samples.length);
   });
 
+  it("leaves one group out per fold and scores each held-out group", () => {
+    const grouped = samples.map((s, i) => ({ ...s, group: `journey-${i % 3}` }));
+    const m = evaluateByGroup([...grouped, { ...samples[0] }]);
+    expect(m.folds).toBe(3);
+    expect(m.samples).toBe(grouped.length);
+    expect(Object.keys(m.groups)).toEqual(["journey-0", "journey-1", "journey-2"]);
+    expect(Object.values(m.groups).reduce((a, g) => a + g.samples, 0)).toBe(grouped.length);
+    expect(Object.values(m.groups).reduce((a, g) => a + g.correct, 0)).toBe(Math.round(m.accuracy * grouped.length));
+  });
+
+  it("can't learn a cause that exists only in the held-out group", () => {
+    const m = evaluateByGroup(samples.map((s) => ({ ...s, group: s.cause === "real_bug" ? "only-bugs" : "rest" })));
+    expect(m.groups["only-bugs"].correct).toBe(0);
+    expect(m.perClass.real_bug.recall).toBe(0);
+  });
+
   it("rules follow the manual checklist", () => {
     expect(rulesVerdict(fv({ passed_on_retry: 1, api_5xx: 2 }))).toBe("flaky");
     expect(rulesVerdict(fv({ api_5xx: 1 }))).toBe("environment");
@@ -183,6 +200,38 @@ describe("scenarios", () => {
     const r = rng(42);
     const seen = new Set(Array.from({ length: 2000 }, () => drawScenario(r).id));
     expect(seen.size).toBe(SCENARIOS.length);
+  });
+
+  it("never draws a held-out scenario, but can force one", () => {
+    const r = rng(7);
+    expect(Array.from({ length: 2000 }, () => drawScenario(r, true).id).some(isHoldout)).toBe(false);
+    for (const s of HOLDOUT_SCENARIOS) expect(scenarioById(s.id)).toBe(s);
+    expect(isHoldout("redesign")).toBe(false);
+  });
+});
+
+describe("holdout scoring", () => {
+  const row = (scenario: string, cause: HoldoutRow["cause"], model: HoldoutRow["cause"], llm: HoldoutRow["llm"]): HoldoutRow =>
+    ({ id: scenario + model, test: "t", scenario, cause, model, rules: "real_bug", llm });
+  const rows = [
+    row("bug-overlay", "real_bug", "outdated_test", "real_bug"),
+    row("bug-overlay", "real_bug", "real_bug", null),
+    row("expired-token", "environment", "environment", "flaky"),
+    row("slow-vendor", "flaky", "real_bug", "flaky"),
+  ];
+
+  it("counts a missing LLM report as wrong", () => {
+    const r = scoreHoldout(rows, { majorityClass: "outdated_test", llm: "qwen3", trainedOn: 10, unchanged: true });
+    expect(r.accuracy).toEqual({ model: 0.5, rules: 0.5, majority: 0, llm: 0.5 });
+    expect(r.noReport).toBe(1);
+    expect(r.byScenario["bug-overlay"]).toMatchObject({ samples: 2, correct: { model: 1, rules: 2, llm: 1 } });
+    expect(r.byScenario["bug-overlay"].predicted.model).toMatchObject({ outdated_test: 1, real_bug: 1 });
+  });
+
+  it("leaves the LLM unscored when no LLM was used", () => {
+    const r = scoreHoldout(rows, { majorityClass: "outdated_test", llm: null, trainedOn: 10, unchanged: null });
+    expect(r.accuracy.llm).toBeNull();
+    expect(r.noReport).toBe(0);
   });
 });
 

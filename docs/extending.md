@@ -19,6 +19,7 @@ Both kinds:
 
 - Keep the fault's own fingerprints out of the evidence. If the harness leaves a marker the real-world failure would not have, `evidence.ts` must ignore it (see the `_wasFulfilled` note there).
 - Weights are relative. Changing them changes the class balance of future patrols and sweeps.
+- To measure generalization instead, put the scenario in `HOLDOUT_SCENARIOS` (weight `0`): it is never drawn or trained on, and `npm run holdout` scores it against the frozen model. Training on it later spoils it as a held-out family.
 - To make the model learn the new fault, collect labeled data (`npm run sweep -- --runs 10 --faults-only`) and run `npm run train`. Update the README's results section if the numbers change.
 
 ## Add a journey test
@@ -39,6 +40,8 @@ Test titles and file names form the `testKey` used in fault plans and case `test
 5. Run `npm test` and `npm run evaluate -- --seed 1`, and update the README's metrics and feature count if they change.
 
 Features are recomputed from stored evidence on read, so `model/training.jsonl` and archived cases don't need migrating.
+
+The `features-v1` tag froze the feature list and `model/model.json` for the held-out evaluation in `model/holdout.json`. Changing either makes `npm run holdout` warn, and the held-out numbers no longer describe a frozen model: create a new tag (and update `FROZEN_TAG` in `holdout.ts`) and new held-out faults rather than tuning on the old ones.
 
 ## Publish a new artifact type
 
