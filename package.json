@@ -12,6 +12,7 @@
     "sweep": "tsx agent/src/cli.ts sweep",
     "train": "tsx agent/src/cli.ts train",
     "evaluate": "tsx agent/src/cli.ts evaluate",
+    "holdout": "tsx agent/src/cli.ts holdout",
     "investigate": "tsx agent/src/cli.ts investigate",
     "generate": "tsx agent/src/cli.ts generate",
     "heal": "tsx agent/src/cli.ts heal",

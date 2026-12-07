@@ -4,7 +4,10 @@
  *   patrol       run all tests once with hidden faults and open cases for failures
  *   sweep        run many patrols to build a labeled training set
  *   train        retrain the classifier and report cross-validated accuracy
- *   evaluate     reproduce validation metrics without rewriting the model
+ *   evaluate [--by journey]  reproduce validation metrics without rewriting the model;
+ *                with --by journey, leave each journey out in turn instead of k-fold
+ *   holdout [--runs N] [--scenario id] [--agent --model qwen3 --limit N]  score the frozen model, the rules and
+ *                optionally the LLM agent on fault families never seen in training
  *   investigate [--agent]  write LLM reports for cases that don't have one (needs Ollama)
  *   generate     record a Playwright test from a plain-language journey (needs Ollama)
  *   heal         rewrite a broken locator in a spec using a case's best lead
@@ -18,13 +21,16 @@ import { applyHeal } from "./heal";
 import { interrogate } from "./investigate";
 import { investigateAgent } from "./investigate-agent";
 import { Ollama } from "./llm";
-import { evaluate, train, type Model, type Sample } from "./model";
+import { evaluate, evaluateByGroup, train, type Model, type Sample } from "./model";
 import { MODEL_PATH, ROOT, loadModel, patrol } from "./patrol";
-import { extractFeatures, type FeatureInput } from "./features";
+import { FEATURES, extractFeatures, type FeatureInput } from "./features";
+import { frozenUnchanged, holdoutRow, scoreHoldout } from "./holdout";
+import { CAUSES, HOLDOUT_SCENARIOS, isHoldout } from "./scenarios";
 import { createStore, inputFromCase, type CaseDoc, type Store } from "./store";
 import { analyzeTrace, formatTraceReport, type ReportFormat } from "./analyze-trace";
 
 const TRAINING_PATH = join(ROOT, "model/training.jsonl");
+const HOLDOUT_PATH = join(ROOT, "model/holdout.json");
 
 const { positionals, values } = parseArgs({
   allowPositionals: true,
@@ -34,14 +40,15 @@ const { positionals, values } = parseArgs({
     target: { type: "string" },
     trigger: { type: "string", default: "manual" },
     scenario: { type: "string" },
-    runs: { type: "string", default: "10" },
-    limit: { type: "string", default: "20" },
+    runs: { type: "string" },
+    limit: { type: "string" },
     retrain: { type: "boolean", default: false },
     "faults-only": { type: "boolean", default: false },
     model: { type: "string" },
     agent: { type: "boolean", default: false },
     format: { type: "string", default: "json" },
     output: { type: "string", short: "o" },
+    by: { type: "string" },
   },
 });
 
@@ -50,9 +57,11 @@ let activeStore: Store | undefined;
 const store = async () => activeStore ??= await createStore(resolve(ROOT, values.data!));
 const seed = () => (values.seed ? Number(values.seed) : Math.floor(Math.random() * 2 ** 31));
 
-/** One line per labeled failure: its case id, evidence and injected cause. Features are computed on read. */
+/** One line per labeled failure: its case id, test key, evidence and injected cause. Features are computed on read. */
 interface TrainingRecord {
   id: string;
+  /** testKey of the failing test; groups samples by journey for validation. */
+  test?: string;
   cause: Sample["cause"];
   input: FeatureInput;
 }
@@ -66,8 +75,9 @@ function readTraining(): TrainingRecord[] {
     .filter((r) => r.input);
 }
 
+// Held-out fault families never become training samples.
 const record = (c: CaseDoc): TrainingRecord | null =>
-  c.truth.cause ? { id: c._id, cause: c.truth.cause, input: inputFromCase(c) } : null;
+  c.truth.cause && !isHoldout(c.truth.scenario) ? { id: c._id, test: c.test.key, cause: c.truth.cause, input: inputFromCase(c) } : null;
 
 /**
  * The bundled training set plus the store's labeled cases, one sample per case:
@@ -79,7 +89,7 @@ function samplesFrom(cases: CaseDoc[]): Sample[] {
     const r = record(c);
     if (r) byId.set(r.id, r);
   }
-  return [...byId.values()].map((r) => ({ cause: r.cause, features: extractFeatures(r.input) }));
+  return [...byId.values()].map((r) => ({ cause: r.cause, features: extractFeatures(r.input), group: r.test }));
 }
 
 /**
@@ -121,7 +131,7 @@ async function main() {
       break;
     }
     case "sweep": {
-      const runs = Number(values.runs);
+      const runs = Number(values.runs ?? 10);
       const s = activeStore = await createStore(resolve(ROOT, ".sweep-data"));
       let added = 0;
       for (let i = 0; i < runs; i++) {
@@ -151,15 +161,63 @@ async function main() {
     case "evaluate": {
       const samples = samplesFrom(await (await store()).listCases());
       if (samples.length < 20) throw new Error(`Only ${samples.length} labeled samples; at least 20 are required.`);
-      const metrics = evaluate(samples, 5, values.seed ? Number(values.seed) : 1);
+      if (values.by && values.by !== "journey") throw new Error("--by accepts only journey.");
+      const metrics = values.by ? evaluateByGroup(samples) : evaluate(samples, 5, values.seed ? Number(values.seed) : 1);
       console.log(JSON.stringify(metrics, null, 2));
       console.error("Exploratory case-level cross-validation on synthetic faults; repeated journeys and feature tuning limit generalization.");
+      break;
+    }
+    case "holdout": {
+      const model = loadModel();
+      if (!model) throw new Error("No model/model.json to evaluate.");
+      if (model.features.join() !== FEATURES.join()) throw new Error("model/model.json was trained on a different feature list than FEATURES.");
+      const unchanged = frozenUnchanged(ROOT);
+      if (unchanged !== true) console.warn(unchanged === false ? "Warning: features.ts or model.json differ from the features-v1 tag; the model is not the frozen one." : "Warning: couldn't compare with the features-v1 tag.");
+      const s = activeStore = await createStore(resolve(ROOT, ".holdout-data"));
+      const runs = Number(values.runs ?? 3);
+      if (values.scenario && !isHoldout(values.scenario)) throw new Error(`${values.scenario} is not a held-out scenario.`);
+      for (const scenario of HOLDOUT_SCENARIOS.filter((x) => !values.scenario || x.id === values.scenario)) {
+        for (let i = 0; i < runs; i++) {
+          const { cases } = await patrol({ store: s, model, seed: seed(), trigger: "holdout", target: values.target, scenario: scenario.id });
+          console.log(`${scenario.id} ${i + 1}/${runs}: ${cases.length} case(s)`);
+        }
+      }
+      const llmName = values.agent || values.model ? new Ollama(values.model).model : null;
+      if (values.agent) {
+        const llm = new Ollama(values.model);
+        const open = (await s.listCases()).filter((c) => isHoldout(c.truth.scenario) && c.report?.model !== llm.model).sort((a, b) => a._id.localeCompare(b._id));
+        const batch = values.limit ? open.slice(0, Number(values.limit)) : open;
+        for (const [i, c] of batch.entries()) {
+          process.stdout.write(`[${i + 1}/${batch.length}, ${open.length} without a report] ${llm.model} on ${c._id}… `);
+          try {
+            c.report = await investigateAgent(llm, c);
+            await s.saveCase(c, null);
+            console.log(c.report.verdict);
+          } catch (err) {
+            console.log(`no report: ${(err as Error).message.slice(0, 120)}`);
+          }
+        }
+        await llm.unload();
+      }
+      await s.rebuildIndex();
+      const cases = (await s.listCases()).filter((c) => isHoldout(c.truth.scenario)).sort((a, b) => a._id.localeCompare(b._id));
+      if (!cases.length) throw new Error("No held-out cases yet; run with --runs 1 or more.");
+      const support = model.metrics?.perClass;
+      const majorityClass = support ? CAUSES.reduce((a, b) => (support[b].support > support[a].support ? b : a)) : "outdated_test";
+      const result = scoreHoldout(cases.map((c) => holdoutRow(model, c, llmName)), { majorityClass, llm: llmName, trainedOn: model.trainedOn, unchanged });
+      writeFileSync(HOLDOUT_PATH, JSON.stringify(result, null, 1) + "\n");
+      const pct = (x: number | null) => (x === null ? "-" : `${(x * 100).toFixed(1)}%`);
+      console.log(`\n${result.samples} held-out cases. Frozen model ${pct(result.accuracy.model)}, rules ${pct(result.accuracy.rules)}, majority ${pct(result.accuracy.majority)}, LLM ${pct(result.accuracy.llm)}${result.noReport ? ` (${result.noReport} without a valid report, counted wrong)` : ""}.`);
+      for (const [id, x] of Object.entries(result.byScenario)) {
+        console.log(`  ${id} (${x.cause}, n=${x.samples}): model ${x.correct.model}, rules ${x.correct.rules}${llmName ? `, LLM ${x.correct.llm}` : ""}`);
+      }
+      console.log(`Wrote ${HOLDOUT_PATH}.`);
       break;
     }
     case "investigate": {
       const s = await store();
       const llm = new Ollama(values.model);
-      const open = (await s.listCases()).filter((c) => !c.report).sort((a, b) => b._id.localeCompare(a._id)).slice(0, Number(values.limit));
+      const open = (await s.listCases()).filter((c) => !c.report).sort((a, b) => b._id.localeCompare(a._id)).slice(0, Number(values.limit ?? 20));
       if (!open.length) console.log("Every case already has a report.");
       for (const c of open) {
         process.stdout.write(`Interrogating ${c._id} (${c.test.title})… `);

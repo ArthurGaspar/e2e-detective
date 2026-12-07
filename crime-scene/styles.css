@@ -52,3 +52,5 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .verdict.good { color: var(--good); }
 .verdict.bad, .alert { color: var(--bad); }
 #evidence-form { margin: 12px 0 20px; }
+/* bug-overlay: the leftover backdrop of a dismissed dialog. Invisible, but it takes every click. */
+.backdrop { position: fixed; inset: 0; z-index: 10; background: transparent; }

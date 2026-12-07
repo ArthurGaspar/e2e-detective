@@ -25,8 +25,10 @@ flowchart TD
 
 | Mechanism | Scenarios | Implemented in |
 |---|---|---|
-| `release` | `bug-accuse`, `bug-evidence`, `bug-close`, `redesign` | `crime-scene/app.js`, which reads `sessionStorage.release` |
+| `release` | `bug-accuse`, `bug-evidence`, `bug-close`, `redesign` (+ held-out `bug-overlay`) | `crime-scene/app.js`, which reads `sessionStorage.release` |
 | `network` | `latency` (flaky), `outage` (503), `drop` (aborted) | `tests/fixtures.ts`, via `page.route("**/api/**")` |
+
+`HOLDOUT_SCENARIOS` holds fault families kept out of training to test generalization: `bug-overlay` (`real_bug`, a release whose case page keeps an invisible backdrop that intercepts clicks), `expired-token` (`environment`, API answers 401 after sign-in and the app returns to sign-in), and `slow-vendor` (`flaky`, `vendor` mechanism: the async third-party script in `crime-scene/vendor/` sometimes loads after the 10 s navigation timeout). They are never drawn, `record()` in `cli.ts` never turns their cases into training samples, and they run only with `--scenario <id>` or `npm run holdout`.
 
 `patrol()` in `agent/src/patrol.ts` lists tests with `playwright --list`. Then it draws one scenario per test from a mulberry32 PRNG seeded by `--seed`, so a plan can be reproduced exactly. `--scenario <id>` forces every test to one scenario, and `--faults-only` (used by `sweep`) excludes `clean`.
 
@@ -59,7 +61,8 @@ Patrol output goes to a temporary `.patrol/<runId>/` directory, which is deleted
 
 - With a model, `predict` returns per-cause scores (not calibrated probabilities) and the verdict is `by: "model"`.
 - Without `model/model.json`, `rulesVerdict` decides (`by: "rules"`). The rules verdict is also stored on every case as a baseline.
-- `evaluate` runs seeded 5-fold cross-validation and reports model, rules and majority accuracy.
+- `evaluate` runs seeded 5-fold cross-validation and reports model, rules and majority accuracy. `evaluate --by journey` instead holds out every sample of one test per fold (`evaluateByGroup`), using the `test` key stored with each training record.
+- `holdout` (`holdout.ts`) scores the committed model, the rules and optionally the tool-using LLM agent on cases from `HOLDOUT_SCENARIOS`. It warns when `features.ts` or `model/model.json` differ from the `features-v1` tag, which froze them before those faults existed.
 
 Training samples are the union of `model/training.jsonl` and the store's labeled cases, deduplicated by case id.
 
@@ -67,6 +70,7 @@ Training samples are the union of `model/training.jsonl` and the store's labeled
 |---|---|
 | `train` | `model/model.json` (committed) |
 | `evaluate` | nothing; prints metrics |
+| `holdout` | `model/holdout.json` (committed); cases in a throwaway `.holdout-data/` store |
 | `sweep` | appends to `model/training.jsonl`; uses a throwaway `.sweep-data/` store |
 | `patrol --retrain` | `<data>/model.json` (published), once there are ≥ 20 samples |
 

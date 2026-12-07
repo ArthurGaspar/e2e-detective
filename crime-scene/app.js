@@ -7,11 +7,13 @@
 //   bug-evidence  the evidence counter stops updating
 //   bug-close     closing a case leaves it on the open list
 //   redesign      no bugs, but buttons, headings and test ids were renamed
+//   bug-overlay   a dismissed dialog leaves an invisible backdrop over the case file
 //
 // Network faults (latency, outages) are not simulated here: the test harness
-// injects them at the network layer, like a chaos proxy would.
+// injects them at the network layer, like a chaos proxy would. The app does
+// handle one response on purpose: a 401 ends the session and returns to sign-in.
 
-const RELEASES = ["stable", "bug-accuse", "bug-evidence", "bug-close", "redesign"];
+const RELEASES = ["stable", "bug-accuse", "bug-evidence", "bug-close", "redesign", "bug-overlay"];
 
 const release = (() => {
   const fromUrl = new URLSearchParams(location.search).get("release");
@@ -48,8 +50,17 @@ const TEXT =
 // Reads come from static JSON; writes are kept in sessionStorage and confirmed
 // with a request to api/ack.json so they also cross the network.
 
+// Thrown after a 401 has already sent the detective back to the sign-in page.
+class SessionExpired extends Error {}
+
 async function request(path) {
   const res = await fetch(`api/${path}`, { cache: "no-store" });
+  if (res.status === 401) {
+    sessionStorage.removeItem("detective");
+    history.replaceState(null, "", "#/");
+    loginView("Your session expired. Please sign in again.");
+    throw new SessionExpired();
+  }
   if (!res.ok) throw new Error(`The records office answered ${res.status}`);
   return res.json();
 }
@@ -116,14 +127,16 @@ const h = (html) => {
 const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => `&#${ch.charCodeAt(0)};`);
 
 function showError(err) {
+  if (err instanceof SessionExpired) return;
   h(`<section class="panel"><h1>Trail went cold</h1>
      <p role="alert" class="alert">${esc(err.message)}</p>
      <a href="#/board">Back to the ${esc(TEXT.board.toLowerCase())}</a></section>`);
 }
 
-function loginView() {
+function loginView(notice = "") {
   h(`<section class="panel narrow">
       <h1>Detective sign-in</h1>
+      ${notice ? `<p role="alert" class="alert">${esc(notice)}</p>` : ""}
       <form id="login">
         <label>Badge number <input name="badge" autocomplete="username" data-private required></label>
         <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
@@ -208,6 +221,7 @@ async function caseView(id) {
       </form>
 
       <button class="primary" data-testid="${TEXT.closeId}" ${c.status === "solved" ? "" : "disabled"}>${TEXT.close}</button>
+      ${release === "bug-overlay" ? `<div class="backdrop"></div>` : ""}
     </article>`);
 
   document.getElementById("evidence-form").addEventListener("submit", async (e) => {

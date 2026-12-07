@@ -20,9 +20,11 @@ npm run test:dashboard                      # dashboard browser checks (auto-sta
 npm --prefix dashboard run build            # dashboard typecheck + build (separate tsconfig)
 npm --prefix dashboard run dev              # dashboard + /crime-scene/ + /data/ (.runs-data) + model.json
 npm run scene                               # serve crime-scene/ alone on :4400
+npm run evaluate -- --by journey            # leave-one-journey-out validation
+npm run holdout -- --runs 2 [--agent --model qwen3]  # unseen fault families vs. frozen model
 ```
 
-Agent CLI (all via `tsx agent/src/cli.ts`; see header of `cli.ts`): `patrol`, `sweep`, `train`, `evaluate`, `investigate [--agent]`, `generate <journey.md>`, `heal <caseId>`, `analyze-trace <zip>`. Common flags: `--data` (default `.runs-data`), `--seed`, `--scenario <id>`, `--target <url>`. `investigate`/`generate`/`heal` need local Ollama (`OLLAMA_MODEL`, `OLLAMA_URL`). `npm run check:publication -- <dir>` needs `tesseract` on PATH for images.
+Agent CLI (all via `tsx agent/src/cli.ts`; see header of `cli.ts`): `patrol`, `sweep`, `train`, `evaluate [--by journey]`, `holdout`, `investigate [--agent]`, `generate <journey.md>`, `heal <caseId>`, `analyze-trace <zip>`. Common flags: `--data` (default `.runs-data`), `--seed`, `--scenario <id>`, `--target <url>`. `investigate`/`generate`/`heal` need local Ollama (`OLLAMA_MODEL`, `OLLAMA_URL`). `npm run check:publication -- <dir>` needs `tesseract` on PATH for images.
 
 What CI runs before deploy (`.github/workflows/deploy.yml`): `npm test`, `npm run typecheck`, dashboard build, `test:dashboard`, then `check:publication` on `dashboard/dist`.
 
@@ -43,7 +45,9 @@ The project is a lab: inject a known fault into Playwright runs, collect observa
 
 **Feature/model coupling.** `FEATURES` in `features.ts` is positional; `model/model.json` stores weights, mean and std in that order. Adding, removing or reordering a feature requires `npm run train` to regenerate `model.json`. Training samples store raw `FeatureInput` (in `model/training.jsonl` and in cases), and features are recomputed on read, so old data stays usable after feature changes. `evaluate` reproduces README metrics without rewriting the model.
 
-**Crime scene (`crime-scene/`)** is a static vanilla-JS app backed by `api/*.json`. Writes live in `sessionStorage`. Buggy builds are selected by the `release` switch (`stable`, `redesign`, `bug-accuse`, `bug-evidence`, `bug-close`); adding a fault means adding a release branch in `app.js` and a `Scenario` in `scenarios.ts`. Demo login: `221B` / `elementary`.
+**Held-out evaluation.** The `features-v1` git tag froze `features.ts` and `model/model.json`. `HOLDOUT_SCENARIOS` in `scenarios.ts` (`bug-overlay`, `expired-token`, `slow-vendor`) are never drawn by patrols and never become training samples; `npm run holdout` scores the frozen model, rules and optionally the LLM agent on them into `model/holdout.json`. Don't tune features or retrain against those families.
+
+**Crime scene (`crime-scene/`)** is a static vanilla-JS app backed by `api/*.json`. Writes live in `sessionStorage`. Buggy builds are selected by the `release` switch (`stable`, `redesign`, `bug-accuse`, `bug-evidence`, `bug-close`, and the held-out `bug-overlay`); a 401 from the API ends the session; adding a fault means adding a release branch in `app.js` and a `Scenario` in `scenarios.ts`. Demo login: `221B` / `elementary`.
 
 **Journeys → tests.** `journeys/*.md` are plain-language inputs; `generate` has Ollama record `tests/generated/*.spec.ts`, verifying each step against the live page. `tests/sign-in.spec.ts` is hand-written.
 

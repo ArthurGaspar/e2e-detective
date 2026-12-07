@@ -29,25 +29,41 @@ The dashboard reads the `runs-data` branch. When that archive is unavailable, it
 
 ## Results and their limits
 
-The committed model was evaluated on 192 synthetic failures: 52 flaky, 49 environment, 26 app bugs, and 65 outdated tests.
+The committed model was evaluated three ways. The first two use the same 192 synthetic failures (52 flaky, 49 environment, 26 app bugs, 65 outdated tests). The third uses 21 failures from three fault families that never appeared in training: an invisible backdrop that intercepts clicks (`bug-overlay`, app bug), an API that answers 401 after sign-in (`expired-token`, environment), and a third-party script that sometimes loads after the navigation timeout (`slow-vendor`, flaky). For that column the features and model were frozen first, at git tag `features-v1`.
 
-| Method | Accuracy, 5-fold case-level cross-validation |
-|---|---:|
-| Logistic regression | 98.4% |
-| Deterministic rules | 77.1% |
-| Majority baseline | 33.9% |
+| Method | 5-fold cross-validation (192) | Leave one journey out (192) | Unseen fault families (21) |
+|---|---:|---:|---:|
+| Logistic regression | 98.4% | 92.7% | 9.5% |
+| Deterministic rules | 77.1% | 77.1% | 9.5% |
+| Majority baseline | 33.9% | 33.9% | 0.0% |
+| LLM agent (qwen3 8B + tools) | — | — | 52.4% |
 
-Real-bug recall was 88.5% (23/26); the three missed bugs were classified as outdated tests. The full metrics and weights are committed in [`model/model.json`](model/model.json).
+**Cross-validation.** Real-bug recall was 88.5% (23/26); the three missed bugs were classified as outdated tests. The full metrics and weights are committed in [`model/model.json`](model/model.json).
 
-These scores are exploratory. The app is small, journeys repeat across folds, and features were refined after inspecting failures. They do **not** estimate production accuracy. A more convincing next evaluation would freeze the features and model, then test on another application or unseen fault families.
+**Leave one journey out.** Each fold holds out every failure from one of the five tests, so the model is scored on a journey it never trained on. Accuracy falls to 92.7%, and real-bug recall falls to 46% (12/26); every missed bug became an outdated test. Most real bugs in the data come from one journey (close a solved case, 17 of 26), so holding it out removes most of the examples. Training records did not originally store their test; it was reconstructed from each run's seed and checked against the failing locator (see [data format](docs/data-format.md#training-records-modeltrainingjsonl)).
 
-Reproduce the calculation without rewriting the model:
+**Unseen fault families.** The frozen model called 19 of 21 failures outdated tests: a click timeout or missing element after a rename looks like what it learned. Its two hits were `slow-vendor` failures that passed on retry. The LLM agent read the evidence more directly:
+
+| Family (cause) | Cases | Logistic regression | LLM agent |
+|---|---:|---:|---:|
+| `bug-overlay` (app bug) | 6 | 0 | 5 |
+| `expired-token` (environment) | 5 | 0 | 4 |
+| `slow-vendor` (flaky) | 10 | 2 | 2 |
+
+The agent found “`<div class="backdrop">` intercepts pointer events” in the error text and connected the 401 responses to the session, neither of which the model's features can express. It failed where the decisive evidence was not recorded: the slow script is not an `/api/` request, so the case shows only a page-load timeout over a rendered page. The agent blamed the server in 6 of those 10 cases and gave all four causes across the family, once with self-reported confidence 1.0 on a wrong answer. Identical evidence also got different verdicts on different runs. Each case took about seven minutes on a CPU. Per-case verdicts are in [`model/holdout.json`](model/holdout.json).
+
+These scores are exploratory. The app is small, the held-out set has 21 cases, the injected causes and their labels are my own choices (an expired token could be called an app bug), and features were refined on the training families. They do **not** estimate production accuracy. The held-out column does show what they could not: the high cross-validation numbers came from recognizing known fault families, not from diagnosing new ones.
+
+Reproduce the calculations without rewriting the model:
 
 ```sh
-npm run evaluate -- --seed 1
+npm run evaluate -- --seed 1                 # 5-fold
+npm run evaluate -- --by journey             # leave one journey out
+npm run holdout -- --runs 2                  # new held-out cases, scored against the frozen model
+npm run holdout -- --runs 0 --agent --model qwen3 --limit 1   # LLM agent, one case at a time
 ```
 
-This uses the bundled training records plus deduplicated labeled cases in `.runs-data/`, if present. For the committed dataset alone, use a nonexistent data directory: `npm run evaluate -- --seed 1 --data .scratch/no-cases`.
+`evaluate` uses the bundled training records plus deduplicated labeled cases in `.runs-data/`, if present. For the committed dataset alone, use a nonexistent data directory: `npm run evaluate -- --seed 1 --data .scratch/no-cases`. `holdout` keeps its cases in `.holdout-data/`, never trains on them, warns if `features.ts` or `model/model.json` differ from `features-v1`, and rewrites `model/holdout.json`.
 
 One instructive failure shaped the features: an incorrect counter and a renamed heading can both produce “element not found.” Checking whether a near match differs only by a number, whether the element is disabled, and whether the step is an assertion helps separate those causes. That improves this dataset; it also explains why feature tuning must be disclosed.
 

@@ -78,8 +78,16 @@ A case is opened for every test that had a failed attempt, including `flaky` tes
 One JSON object per line:
 
 ```json
-{"id": "<caseId>", "cause": "outdated_test", "input": { "outcome": "...", "attempts": [...], "snapshot": "...", "healLead": {...} }}
+{"id": "<caseId>", "test": "close-case.spec.ts > close a solved case", "cause": "outdated_test", "input": { "outcome": "...", "attempts": [...], "snapshot": "...", "healLead": {...} }}
 ```
+
+`test` is the failing test's `testKey`, used by `evaluate --by journey`. It is optional: records without it are skipped by grouped validation. The 192 original records predate the field; their keys were reconstructed from each run's seed (which reproduces the fault plan), the order of failures within the run, and a check that every record's failing locator appears in the assigned spec. All 192 matched exactly one assignment.
+
+Cases from held-out scenarios (`HOLDOUT_SCENARIOS`) are never written as training records.
+
+## Held-out results (`model/holdout.json`)
+
+Written by `npm run holdout`: `frozen` (`{ tag, unchanged }`), `trainedOn`, `majorityClass`, `llm` (Ollama model name or `null`), `samples`, `noReport` (cases without a valid LLM report, counted as wrong), `accuracy` (`model`, `rules`, `majority`, `llm`), `byScenario` (correct counts and predicted-cause tallies), and `cases[]` rows `{ id, test, scenario, cause, model, rules, llm }`. It holds verdicts only, no evidence.
 
 `input` is a `FeatureInput` (see `agent/src/features.ts`). Only raw evidence is stored and features are computed on read, so the file stays valid when features change. Records with the same `id` as a labeled case in the store are deduplicated.
 

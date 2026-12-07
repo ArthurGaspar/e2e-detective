@@ -1,0 +1,280 @@
+{
+ "generatedAt": "2026-12-07T23:00:05.602Z",
+ "frozen": {
+  "tag": "features-v1",
+  "unchanged": true
+ },
+ "trainedOn": 192,
+ "majorityClass": "outdated_test",
+ "llm": "qwen3",
+ "samples": 21,
+ "noReport": 0,
+ "accuracy": {
+  "model": 0.09523809523809523,
+  "rules": 0.09523809523809523,
+  "majority": 0,
+  "llm": 0.5238095238095238
+ },
+ "byScenario": {
+  "bug-overlay": {
+   "cause": "real_bug",
+   "samples": 6,
+   "correct": {
+    "model": 0,
+    "rules": 0,
+    "llm": 5
+   },
+   "predicted": {
+    "model": {
+     "flaky": 0,
+     "environment": 0,
+     "real_bug": 0,
+     "outdated_test": 6
+    },
+    "llm": {
+     "flaky": 1,
+     "environment": 0,
+     "real_bug": 5,
+     "outdated_test": 0
+    }
+   }
+  },
+  "expired-token": {
+   "cause": "environment",
+   "samples": 5,
+   "correct": {
+    "model": 0,
+    "rules": 0,
+    "llm": 4
+   },
+   "predicted": {
+    "model": {
+     "flaky": 0,
+     "environment": 0,
+     "real_bug": 0,
+     "outdated_test": 5
+    },
+    "llm": {
+     "flaky": 0,
+     "environment": 4,
+     "real_bug": 1,
+     "outdated_test": 0
+    }
+   }
+  },
+  "slow-vendor": {
+   "cause": "flaky",
+   "samples": 10,
+   "correct": {
+    "model": 2,
+    "rules": 2,
+    "llm": 2
+   },
+   "predicted": {
+    "model": {
+     "flaky": 2,
+     "environment": 0,
+     "real_bug": 0,
+     "outdated_test": 8
+    },
+    "llm": {
+     "flaky": 2,
+     "environment": 6,
+     "real_bug": 1,
+     "outdated_test": 1
+    }
+   }
+  }
+ },
+ "cases": [
+  {
+   "id": "20261126T232024Z-7-1",
+   "test": "accuse-suspect.spec.ts > accuse the right suspect",
+   "scenario": "bug-overlay",
+   "cause": "real_bug",
+   "model": "outdated_test",
+   "rules": "outdated_test",
+   "llm": "real_bug"
+  },
+  {
+   "id": "20261126T232024Z-7-2",
+   "test": "add-evidence.spec.ts > add evidence",
+   "scenario": "bug-overlay",
+   "cause": "real_bug",
+   "model": "outdated_test",
+   "rules": "outdated_test",
+   "llm": "real_bug"
+  },
+  {
+   "id": "20261126T232024Z-7-3",
+   "test": "close-case.spec.ts > close a solved case",
+   "scenario": "bug-overlay",
+   "cause": "real_bug",
+   "model": "outdated_test",
+   "rules": "outdated_test",
+   "llm": "real_bug"
+  },
+  {
+   "id": "20261126T232045Z-7-1",
+   "test": "accuse-suspect.spec.ts > accuse the right suspect",
+   "scenario": "expired-token",
+   "cause": "environment",
+   "model": "outdated_test",
+   "rules": "real_bug",
+   "llm": "real_bug"
+  },
+  {
+   "id": "20261126T232045Z-7-2",
+   "test": "add-evidence.spec.ts > add evidence",
+   "scenario": "expired-token",
+   "cause": "environment",
+   "model": "outdated_test",
+   "rules": "real_bug",
+   "llm": "environment"
+  },
+  {
+   "id": "20261126T232045Z-7-3",
+   "test": "close-case.spec.ts > close a solved case",
+   "scenario": "expired-token",
+   "cause": "environment",
+   "model": "outdated_test",
+   "rules": "real_bug",
+   "llm": "environment"
+  },
+  {
+   "id": "20261126T232045Z-7-4",
+   "test": "open-case.spec.ts > open a case file",
+   "scenario": "expired-token",
+   "cause": "environment",
+   "model": "outdated_test",
+   "rules": "real_bug",
+   "llm": "environment"
+  },
+  {
+   "id": "20261126T232045Z-7-5",
+   "test": "sign-in.spec.ts > detective signs in and sees the case board",
+   "scenario": "expired-token",
+   "cause": "environment",
+   "model": "outdated_test",
+   "rules": "real_bug",
+   "llm": "environment"
+  },
+  {
+   "id": "20261126T232118Z-7-1",
+   "test": "accuse-suspect.spec.ts > accuse the right suspect",
+   "scenario": "slow-vendor",
+   "cause": "flaky",
+   "model": "flaky",
+   "rules": "flaky",
+   "llm": "flaky"
+  },
+  {
+   "id": "20261126T232935Z-ymslip-1",
+   "test": "accuse-suspect.spec.ts > accuse the right suspect",
+   "scenario": "bug-overlay",
+   "cause": "real_bug",
+   "model": "outdated_test",
+   "rules": "outdated_test",
+   "llm": "real_bug"
+  },
+  {
+   "id": "20261126T232935Z-ymslip-2",
+   "test": "add-evidence.spec.ts > add evidence",
+   "scenario": "bug-overlay",
+   "cause": "real_bug",
+   "model": "outdated_test",
+   "rules": "outdated_test",
+   "llm": "flaky"
+  },
+  {
+   "id": "20261126T232935Z-ymslip-3",
+   "test": "close-case.spec.ts > close a solved case",
+   "scenario": "bug-overlay",
+   "cause": "real_bug",
+   "model": "outdated_test",
+   "rules": "outdated_test",
+   "llm": "real_bug"
+  },
+  {
+   "id": "20261126T233000Z-78egs1-1",
+   "test": "accuse-suspect.spec.ts > accuse the right suspect",
+   "scenario": "slow-vendor",
+   "cause": "flaky",
+   "model": "outdated_test",
+   "rules": "real_bug",
+   "llm": "environment"
+  },
+  {
+   "id": "20261126T233000Z-78egs1-2",
+   "test": "close-case.spec.ts > close a solved case",
+   "scenario": "slow-vendor",
+   "cause": "flaky",
+   "model": "outdated_test",
+   "rules": "real_bug",
+   "llm": "outdated_test"
+  },
+  {
+   "id": "20261126T233000Z-78egs1-3",
+   "test": "open-case.spec.ts > open a case file",
+   "scenario": "slow-vendor",
+   "cause": "flaky",
+   "model": "outdated_test",
+   "rules": "real_bug",
+   "llm": "flaky"
+  },
+  {
+   "id": "20261126T233000Z-78egs1-4",
+   "test": "sign-in.spec.ts > detective signs in and sees the case board",
+   "scenario": "slow-vendor",
+   "cause": "flaky",
+   "model": "outdated_test",
+   "rules": "real_bug",
+   "llm": "environment"
+  },
+  {
+   "id": "20261126T233030Z-crrb2h-1",
+   "test": "accuse-suspect.spec.ts > accuse the right suspect",
+   "scenario": "slow-vendor",
+   "cause": "flaky",
+   "model": "outdated_test",
+   "rules": "real_bug",
+   "llm": "environment"
+  },
+  {
+   "id": "20261126T233030Z-crrb2h-2",
+   "test": "add-evidence.spec.ts > add evidence",
+   "scenario": "slow-vendor",
+   "cause": "flaky",
+   "model": "outdated_test",
+   "rules": "real_bug",
+   "llm": "real_bug"
+  },
+  {
+   "id": "20261126T233030Z-crrb2h-3",
+   "test": "close-case.spec.ts > close a solved case",
+   "scenario": "slow-vendor",
+   "cause": "flaky",
+   "model": "outdated_test",
+   "rules": "real_bug",
+   "llm": "environment"
+  },
+  {
+   "id": "20261126T233030Z-crrb2h-4",
+   "test": "open-case.spec.ts > open a case file",
+   "scenario": "slow-vendor",
+   "cause": "flaky",
+   "model": "flaky",
+   "rules": "flaky",
+   "llm": "environment"
+  },
+  {
+   "id": "20261126T233030Z-crrb2h-5",
+   "test": "sign-in.spec.ts > detective signs in and sees the case board",
+   "scenario": "slow-vendor",
+   "cause": "flaky",
+   "model": "outdated_test",
+   "rules": "real_bug",
+   "llm": "environment"
+  }
+ ]
+}

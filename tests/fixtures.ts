@@ -8,7 +8,7 @@
  *   uses to suggest replacements for broken locators.
  */
 import { test as base, expect } from "@playwright/test";
-import { SLOW_REQUEST_CHANCE, SLOW_REQUEST_MS, scenarioById, testKey } from "../agent/src/scenarios";
+import { SLOW_REQUEST_CHANCE, SLOW_REQUEST_MS, SLOW_VENDOR_CHANCE, SLOW_VENDOR_MS, scenarioById, testKey } from "../agent/src/scenarios";
 import type { Candidate } from "../agent/src/heal";
 import { captureMaskedScreenshot } from "../agent/src/screenshot";
 import { collectNetwork } from "../agent/src/collect-network";
@@ -29,11 +29,25 @@ export const test = base.extend<{ forensics: void }>({
         await page.route("**/api/**", async (route) => {
           if (scenario.network === "outage") return route.fulfill({ status: 503, body: "Service Unavailable" });
           if (scenario.network === "drop") return route.abort("internetdisconnected");
+          if (scenario.network === "expired-token") {
+            // Sign-in still works; every request made with the session afterwards is rejected.
+            if (/\/detectives\.json$/.test(new URL(route.request().url()).pathname)) return route.continue();
+            return route.fulfill({ status: 401, contentType: "application/json", body: '{"error":"token expired"}' });
+          }
           if (Math.random() < SLOW_REQUEST_CHANCE) {
             const [lo, hi] = SLOW_REQUEST_MS;
             await new Promise((r) => setTimeout(r, lo + Math.random() * (hi - lo)));
           }
           return route.continue();
+        });
+      }
+      if (scenario.vendor === "slow") {
+        await page.route("**/vendor/**", async (route) => {
+          if (Math.random() < SLOW_VENDOR_CHANCE) {
+            const [lo, hi] = SLOW_VENDOR_MS;
+            await new Promise((r) => setTimeout(r, lo + Math.random() * (hi - lo)));
+          }
+          return route.continue().catch(() => {});
         });
       }
 
