@@ -1,6 +1,61 @@
 {
- "updatedAt": "2026-12-11T23:22:30.668Z",
+ "updatedAt": "2026-12-12T14:45:27.431Z",
  "cases": [
+  {
+   "_id": "20261212T144448Z-4925vr-5",
+   "runId": "20261212T144448Z-4925vr",
+   "openedAt": "2026-12-12T14:45:27.401Z",
+   "test": "detective signs in and sees the case board",
+   "verdict": "flaky",
+   "confidence": 0.938,
+   "truth": "flaky",
+   "reported": false,
+   "healable": false
+  },
+  {
+   "_id": "20261212T144448Z-4925vr-4",
+   "runId": "20261212T144448Z-4925vr",
+   "openedAt": "2026-12-12T14:45:27.401Z",
+   "test": "open a case file",
+   "verdict": "outdated_test",
+   "confidence": 0.964,
+   "truth": "outdated_test",
+   "reported": false,
+   "healable": true
+  },
+  {
+   "_id": "20261212T144448Z-4925vr-3",
+   "runId": "20261212T144448Z-4925vr",
+   "openedAt": "2026-12-12T14:45:27.401Z",
+   "test": "close a solved case",
+   "verdict": "real_bug",
+   "confidence": 0.977,
+   "truth": "real_bug",
+   "reported": false,
+   "healable": true
+  },
+  {
+   "_id": "20261212T144448Z-4925vr-2",
+   "runId": "20261212T144448Z-4925vr",
+   "openedAt": "2026-12-12T14:45:27.401Z",
+   "test": "add evidence",
+   "verdict": "outdated_test",
+   "confidence": 0.943,
+   "truth": "outdated_test",
+   "reported": false,
+   "healable": true
+  },
+  {
+   "_id": "20261212T144448Z-4925vr-1",
+   "runId": "20261212T144448Z-4925vr",
+   "openedAt": "2026-12-12T14:45:27.401Z",
+   "test": "accuse the right suspect",
+   "verdict": "outdated_test",
+   "confidence": 0.945,
+   "truth": "outdated_test",
+   "reported": false,
+   "healable": true
+  },
   {
    "_id": "20261211T232215Z-h4rtn9-2",
    "runId": "20261211T232215Z-h4rtn9",
@@ -4345,64 +4400,17 @@
    "truth": "environment",
    "reported": false,
    "healable": false
-  },
-  {
-   "_id": "20261026T202059Z-uuf74x-1",
-   "runId": "20261026T202059Z-uuf74x",
-   "openedAt": "2026-10-26T20:21:22.800Z",
-   "test": "accuse the right suspect",
-   "verdict": "outdated_test",
-   "confidence": 1,
-   "truth": "outdated_test",
-   "reported": false,
-   "healable": true
-  },
-  {
-   "_id": "20261026T202028Z-6tdc07-1",
-   "runId": "20261026T202028Z-6tdc07",
-   "openedAt": "2026-10-26T20:20:46.470Z",
-   "test": "close a solved case",
-   "verdict": "environment",
-   "confidence": 1,
-   "truth": "flaky",
-   "reported": false,
-   "healable": false
-  },
-  {
-   "_id": "20261026T202009Z-rujy9z-3",
-   "runId": "20261026T202009Z-rujy9z",
-   "openedAt": "2026-10-26T20:20:28.440Z",
-   "test": "open a case file",
-   "verdict": "environment",
-   "confidence": 1,
-   "truth": "environment",
-   "reported": false,
-   "healable": false
-  },
-  {
-   "_id": "20261026T202009Z-rujy9z-2",
-   "runId": "20261026T202009Z-rujy9z",
-   "openedAt": "2026-10-26T20:20:28.440Z",
-   "test": "close a solved case",
-   "verdict": "environment",
-   "confidence": 1,
-   "truth": "flaky",
-   "reported": false,
-   "healable": false
-  },
-  {
-   "_id": "20261026T202009Z-rujy9z-1",
-   "runId": "20261026T202009Z-rujy9z",
-   "openedAt": "2026-10-26T20:20:28.440Z",
-   "test": "accuse the right suspect",
-   "verdict": "environment",
-   "confidence": 1,
-   "truth": "flaky",
-   "reported": false,
-   "healable": false
   }
  ],
  "runs": [
+  {
+   "_id": "20261212T144448Z-4925vr",
+   "startedAt": "2026-12-12T14:44:48.396Z",
+   "trigger": "schedule",
+   "passed": 0,
+   "failed": 5,
+   "flaky": 0
+  },
   {
    "_id": "20261211T232215Z-h4rtn9",
    "startedAt": "2026-12-11T23:22:15.553Z",
