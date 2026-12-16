@@ -1,6 +1,28 @@
 {
- "updatedAt": "2026-12-16T05:54:57.699Z",
+ "updatedAt": "2026-12-16T17:09:20.164Z",
  "cases": [
+  {
+   "_id": "20261216T170904Z-uwe9ls-2",
+   "runId": "20261216T170904Z-uwe9ls",
+   "openedAt": "2026-12-16T17:09:20.139Z",
+   "test": "detective signs in and sees the case board",
+   "verdict": "outdated_test",
+   "confidence": 0.912,
+   "truth": "outdated_test",
+   "reported": false,
+   "healable": false
+  },
+  {
+   "_id": "20261216T170904Z-uwe9ls-1",
+   "runId": "20261216T170904Z-uwe9ls",
+   "openedAt": "2026-12-16T17:09:20.139Z",
+   "test": "open a case file",
+   "verdict": "outdated_test",
+   "confidence": 0.949,
+   "truth": "outdated_test",
+   "reported": false,
+   "healable": true
+  },
   {
    "_id": "20261215T115917Z-9rxz43-1",
    "runId": "20261215T115917Z-9rxz43",
@@ -4378,31 +4400,17 @@
    "truth": "environment",
    "reported": false,
    "healable": false
-  },
-  {
-   "_id": "20261026T202144Z-su2hml-5",
-   "runId": "20261026T202144Z-su2hml",
-   "openedAt": "2026-10-26T20:22:17.562Z",
-   "test": "detective signs in and sees the case board",
-   "verdict": "real_bug",
-   "confidence": 1,
-   "truth": "outdated_test",
-   "reported": false,
-   "healable": false
-  },
-  {
-   "_id": "20261026T202144Z-su2hml-4",
-   "runId": "20261026T202144Z-su2hml",
-   "openedAt": "2026-10-26T20:22:17.562Z",
-   "test": "open a case file",
-   "verdict": "environment",
-   "confidence": 1,
-   "truth": "environment",
-   "reported": false,
-   "healable": false
   }
  ],
  "runs": [
+  {
+   "_id": "20261216T170904Z-uwe9ls",
+   "startedAt": "2026-12-16T17:09:04.041Z",
+   "trigger": "schedule",
+   "passed": 3,
+   "failed": 2,
+   "flaky": 0
+  },
   {
    "_id": "20261216T055454Z-ldcd5g",
    "startedAt": "2026-12-16T05:54:54.424Z",
