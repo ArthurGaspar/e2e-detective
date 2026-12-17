@@ -1,6 +1,28 @@
 {
- "updatedAt": "2026-12-17T00:00:38.531Z",
+ "updatedAt": "2026-12-17T05:46:22.723Z",
  "cases": [
+  {
+   "_id": "20261217T054606Z-o84wa4-2",
+   "runId": "20261217T054606Z-o84wa4",
+   "openedAt": "2026-12-17T05:46:22.698Z",
+   "test": "open a case file",
+   "verdict": "outdated_test",
+   "confidence": 0.967,
+   "truth": "outdated_test",
+   "reported": false,
+   "healable": true
+  },
+  {
+   "_id": "20261217T054606Z-o84wa4-1",
+   "runId": "20261217T054606Z-o84wa4",
+   "openedAt": "2026-12-17T05:46:22.698Z",
+   "test": "close a solved case",
+   "verdict": "flaky",
+   "confidence": 0.99,
+   "truth": "flaky",
+   "reported": false,
+   "healable": false
+  },
   {
    "_id": "20261217T000023Z-ca3t5g-1",
    "runId": "20261217T000023Z-ca3t5g",
@@ -4378,31 +4400,17 @@
    "truth": "flaky",
    "reported": false,
    "healable": false
-  },
-  {
-   "_id": "20261026T202217Z-7yjknu-3",
-   "runId": "20261026T202217Z-7yjknu",
-   "openedAt": "2026-10-26T20:22:38.656Z",
-   "test": "close a solved case",
-   "verdict": "real_bug",
-   "confidence": 1,
-   "truth": "outdated_test",
-   "reported": false,
-   "healable": false
-  },
-  {
-   "_id": "20261026T202217Z-7yjknu-2",
-   "runId": "20261026T202217Z-7yjknu",
-   "openedAt": "2026-10-26T20:22:38.656Z",
-   "test": "add evidence",
-   "verdict": "outdated_test",
-   "confidence": 1,
-   "truth": "outdated_test",
-   "reported": false,
-   "healable": true
   }
  ],
  "runs": [
+  {
+   "_id": "20261217T054606Z-o84wa4",
+   "startedAt": "2026-12-17T05:46:06.412Z",
+   "trigger": "schedule",
+   "passed": 3,
+   "failed": 2,
+   "flaky": 0
+  },
   {
    "_id": "20261217T000023Z-ca3t5g",
    "startedAt": "2026-12-17T00:00:23.961Z",
