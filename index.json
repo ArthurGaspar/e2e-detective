@@ -1,6 +1,39 @@
 {
- "updatedAt": "2026-12-17T05:46:22.723Z",
+ "updatedAt": "2026-12-17T12:57:05.195Z",
  "cases": [
+  {
+   "_id": "20261217T125637Z-frk473-3",
+   "runId": "20261217T125637Z-frk473",
+   "openedAt": "2026-12-17T12:57:05.172Z",
+   "test": "detective signs in and sees the case board",
+   "verdict": "flaky",
+   "confidence": 0.952,
+   "truth": "flaky",
+   "reported": false,
+   "healable": false
+  },
+  {
+   "_id": "20261217T125637Z-frk473-2",
+   "runId": "20261217T125637Z-frk473",
+   "openedAt": "2026-12-17T12:57:05.172Z",
+   "test": "open a case file",
+   "verdict": "environment",
+   "confidence": 0.986,
+   "truth": "environment",
+   "reported": false,
+   "healable": false
+  },
+  {
+   "_id": "20261217T125637Z-frk473-1",
+   "runId": "20261217T125637Z-frk473",
+   "openedAt": "2026-12-17T12:57:05.172Z",
+   "test": "accuse the right suspect",
+   "verdict": "environment",
+   "confidence": 0.986,
+   "truth": "environment",
+   "reported": false,
+   "healable": false
+  },
   {
    "_id": "20261217T054606Z-o84wa4-2",
    "runId": "20261217T054606Z-o84wa4",
@@ -4367,42 +4400,17 @@
    "truth": "flaky",
    "reported": false,
    "healable": false
-  },
-  {
-   "_id": "20261026T202238Z-nza7oa-2",
-   "runId": "20261026T202238Z-nza7oa",
-   "openedAt": "2026-10-26T20:22:59.399Z",
-   "test": "close a solved case",
-   "verdict": "real_bug",
-   "confidence": 1,
-   "truth": "real_bug",
-   "reported": false,
-   "healable": true
-  },
-  {
-   "_id": "20261026T202238Z-nza7oa-1",
-   "runId": "20261026T202238Z-nza7oa",
-   "openedAt": "2026-10-26T20:22:59.399Z",
-   "test": "add evidence",
-   "verdict": "outdated_test",
-   "confidence": 1,
-   "truth": "outdated_test",
-   "reported": false,
-   "healable": true
-  },
-  {
-   "_id": "20261026T202217Z-7yjknu-4",
-   "runId": "20261026T202217Z-7yjknu",
-   "openedAt": "2026-10-26T20:22:38.656Z",
-   "test": "detective signs in and sees the case board",
-   "verdict": "environment",
-   "confidence": 1,
-   "truth": "flaky",
-   "reported": false,
-   "healable": false
   }
  ],
  "runs": [
+  {
+   "_id": "20261217T125637Z-frk473",
+   "startedAt": "2026-12-17T12:56:37.735Z",
+   "trigger": "schedule",
+   "passed": 2,
+   "failed": 3,
+   "flaky": 0
+  },
   {
    "_id": "20261217T054606Z-o84wa4",
    "startedAt": "2026-12-17T05:46:06.412Z",
