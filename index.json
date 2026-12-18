@@ -1,6 +1,28 @@
 {
- "updatedAt": "2026-12-18T00:30:40.179Z",
+ "updatedAt": "2026-12-18T09:30:12.924Z",
  "cases": [
+  {
+   "_id": "20261218T092955Z-edftwg-2",
+   "runId": "20261218T092955Z-edftwg",
+   "openedAt": "2026-12-18T09:30:12.904Z",
+   "test": "open a case file",
+   "verdict": "flaky",
+   "confidence": 0.965,
+   "truth": "flaky",
+   "reported": false,
+   "healable": false
+  },
+  {
+   "_id": "20261218T092955Z-edftwg-1",
+   "runId": "20261218T092955Z-edftwg",
+   "openedAt": "2026-12-18T09:30:12.904Z",
+   "test": "close a solved case",
+   "verdict": "environment",
+   "confidence": 0.983,
+   "truth": "environment",
+   "reported": false,
+   "healable": false
+  },
   {
    "_id": "20261218T003023Z-ddlnx6-2",
    "runId": "20261218T003023Z-ddlnx6",
@@ -4378,31 +4400,17 @@
    "truth": "real_bug",
    "reported": false,
    "healable": true
-  },
-  {
-   "_id": "20261026T202321Z-etexd5-1",
-   "runId": "20261026T202321Z-etexd5",
-   "openedAt": "2026-10-26T20:23:41.963Z",
-   "test": "accuse the right suspect",
-   "verdict": "outdated_test",
-   "confidence": 1,
-   "truth": "outdated_test",
-   "reported": false,
-   "healable": true
-  },
-  {
-   "_id": "20261026T202259Z-ocrm0q-4",
-   "runId": "20261026T202259Z-ocrm0q",
-   "openedAt": "2026-10-26T20:23:21.206Z",
-   "test": "open a case file",
-   "verdict": "environment",
-   "confidence": 1,
-   "truth": "flaky",
-   "reported": false,
-   "healable": false
   }
  ],
  "runs": [
+  {
+   "_id": "20261218T092955Z-edftwg",
+   "startedAt": "2026-12-18T09:29:55.780Z",
+   "trigger": "schedule",
+   "passed": 3,
+   "failed": 2,
+   "flaky": 0
+  },
   {
    "_id": "20261218T003023Z-ddlnx6",
    "startedAt": "2026-12-18T00:30:23.733Z",
