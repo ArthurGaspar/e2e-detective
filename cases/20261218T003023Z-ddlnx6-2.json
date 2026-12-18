@@ -1,7 +1,7 @@
 {
- "_id": "20261026T202259Z-ocrm0q-3",
- "runId": "20261026T202259Z-ocrm0q",
- "openedAt": "2026-10-26T20:23:21.206Z",
+ "_id": "20261218T003023Z-ddlnx6-2",
+ "runId": "20261218T003023Z-ddlnx6",
+ "openedAt": "2026-12-18T00:30:40.155Z",
  "test": {
   "key": "close-case.spec.ts > close a solved case",
   "title": "close a solved case",
@@ -12,40 +12,41 @@
   {
    "retry": 0,
    "status": "failed",
-   "durationMs": 5540,
+   "durationMs": 5308,
    "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { name: 'Case Board' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('heading', { name: 'Case Board' }) with timeout 5000ms\n  - waiting for getByRole('heading', { name: 'Case Board' })\n",
    "locator": "getByRole('heading', { name: 'Case Board' })",
    "api": [
     {
-     "url": "http://localhost:4400/api/detectives.json",
-     "status": 503,
-     "ms": 9.786
+     "url": "https://arthurgaspar.github.io/e2e-detective/crime-scene/api/detectives.json",
+     "status": 200,
+     "ms": 23.887
+    },
+    {
+     "url": "https://arthurgaspar.github.io/e2e-detective/crime-scene/api/cases.json",
+     "status": 0,
+     "ms": 0
     }
    ],
-   "consoleErrors": [
-    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
-   ]
+   "consoleErrors": []
   },
   {
    "retry": 1,
    "status": "failed",
-   "durationMs": 5583,
+   "durationMs": 5459,
    "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { name: 'Case Board' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('heading', { name: 'Case Board' }) with timeout 5000ms\n  - waiting for getByRole('heading', { name: 'Case Board' })\n",
    "locator": "getByRole('heading', { name: 'Case Board' })",
    "api": [
     {
-     "url": "http://localhost:4400/api/detectives.json",
-     "status": 503,
-     "ms": 13.3
+     "url": "https://arthurgaspar.github.io/e2e-detective/crime-scene/api/detectives.json",
+     "status": 0,
+     "ms": 0
     }
    ],
-   "consoleErrors": [
-    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
-   ]
+   "consoleErrors": []
   }
  ],
- "snapshot": "- banner: Casebook São Paulo Detective Agency (a test target, not a real agency)\n- main:\n  - heading \"Detective sign-in\" [level=1]\n  - text: Badge number\n  - textbox \"Badge number\": 221B\n  - text: Password\n  - textbox \"Password\": elementary\n  - button \"Sign in\"\n  - alert: The records office answered 503",
- "screenshot": "cases/20261026T202259Z-ocrm0q-3.jpg",
+ "snapshot": "- banner: Casebook São Paulo Detective Agency (a test target, not a real agency)\n- main:\n  - heading \"Detective sign-in\" [level=1]\n  - text: Badge number\n  - textbox \"Badge number\": 221B\n  - text: Password\n  - textbox \"Password\": elementary\n  - button \"Sign in\"",
+ "screenshot": "cases/20261218T003023Z-ddlnx6-2.jpg",
  "features": {
   "passed_on_retry": 0,
   "failed_attempts": 2,
@@ -53,30 +54,33 @@
   "element_missing": 1,
   "value_mismatch": 0,
   "test_timeout": 0,
-  "api_5xx": 2,
+  "api_5xx": 0,
   "api_4xx": 0,
   "requests_failed": 0,
-  "console_errors": 2,
+  "requests_pending": 2,
+  "console_errors": 0,
   "slowest_api_s": 0,
-  "slow_api_calls": 0,
-  "error_banner": 1,
-  "heal_score": 0
+  "error_banner": 0,
+  "heal_score": 0,
+  "near_match_differs_by_number": 0,
+  "element_disabled": 0,
+  "failed_on_assertion": 1
  },
  "suspects": {
-  "flaky": 0,
-  "environment": 1,
-  "real_bug": 0,
-  "outdated_test": 0
+  "flaky": 0.952,
+  "environment": 0.004,
+  "real_bug": 0.014,
+  "outdated_test": 0.029
  },
  "verdict": {
-  "cause": "environment",
-  "confidence": 1,
-  "by": "rules"
+  "cause": "flaky",
+  "confidence": 0.952,
+  "by": "model"
  },
- "rulesVerdict": "environment",
+ "rulesVerdict": "flaky",
  "healLeads": [],
  "truth": {
-  "scenario": "outage",
-  "cause": "environment"
+  "scenario": "latency",
+  "cause": "flaky"
  }
 }
