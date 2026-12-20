@@ -1,0 +1,52 @@
+{
+ "_id": "20261220T213157Z-ydxkvy",
+ "startedAt": "2026-12-20T21:31:57.527Z",
+ "finishedAt": "2026-12-20T21:32:22.879Z",
+ "target": "https://arthurgaspar.github.io/e2e-detective/crime-scene/",
+ "trigger": "schedule",
+ "tests": [
+  {
+   "key": "accuse-suspect.spec.ts > accuse the right suspect",
+   "title": "accuse the right suspect",
+   "outcome": "unexpected",
+   "durationMs": 11075,
+   "scenario": "redesign",
+   "cause": "outdated_test",
+   "caseId": "20261220T213157Z-ydxkvy-1"
+  },
+  {
+   "key": "add-evidence.spec.ts > add evidence",
+   "title": "add evidence",
+   "outcome": "expected",
+   "durationMs": 0,
+   "scenario": "bug-close",
+   "cause": "real_bug"
+  },
+  {
+   "key": "close-case.spec.ts > close a solved case",
+   "title": "close a solved case",
+   "outcome": "unexpected",
+   "durationMs": 10689,
+   "scenario": "redesign",
+   "cause": "outdated_test",
+   "caseId": "20261220T213157Z-ydxkvy-2"
+  },
+  {
+   "key": "open-case.spec.ts > open a case file",
+   "title": "open a case file",
+   "outcome": "unexpected",
+   "durationMs": 10674,
+   "scenario": "outage",
+   "cause": "environment",
+   "caseId": "20261220T213157Z-ydxkvy-3"
+  },
+  {
+   "key": "sign-in.spec.ts > detective signs in and sees the case board",
+   "title": "detective signs in and sees the case board",
+   "outcome": "expected",
+   "durationMs": 0,
+   "scenario": "bug-close",
+   "cause": "real_bug"
+  }
+ ]
+}
