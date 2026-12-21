@@ -1,6 +1,17 @@
 {
- "updatedAt": "2026-12-21T15:04:47.488Z",
+ "updatedAt": "2026-12-21T22:36:39.519Z",
  "cases": [
+  {
+   "_id": "20261221T223624Z-xavuwa-1",
+   "runId": "20261221T223624Z-xavuwa",
+   "openedAt": "2026-12-21T22:36:39.500Z",
+   "test": "detective signs in and sees the case board",
+   "verdict": "environment",
+   "confidence": 0.984,
+   "truth": "environment",
+   "reported": false,
+   "healable": false
+  },
   {
    "_id": "20261221T150422Z-9zzx45-4",
    "runId": "20261221T150422Z-9zzx45",
@@ -4389,20 +4400,17 @@
    "truth": "environment",
    "reported": false,
    "healable": false
-  },
-  {
-   "_id": "20261026T202602Z-32n74v-4",
-   "runId": "20261026T202602Z-32n74v",
-   "openedAt": "2026-10-26T20:26:22.766Z",
-   "test": "detective signs in and sees the case board",
-   "verdict": "environment",
-   "confidence": 1,
-   "truth": "environment",
-   "reported": false,
-   "healable": false
   }
  ],
  "runs": [
+  {
+   "_id": "20261221T223624Z-xavuwa",
+   "startedAt": "2026-12-21T22:36:24.473Z",
+   "trigger": "schedule",
+   "passed": 4,
+   "failed": 1,
+   "flaky": 0
+  },
   {
    "_id": "20261221T150422Z-9zzx45",
    "startedAt": "2026-12-21T15:04:22.689Z",
