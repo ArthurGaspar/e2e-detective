@@ -1,6 +1,50 @@
 {
- "updatedAt": "2026-12-25T10:24:28.752Z",
+ "updatedAt": "2026-12-25T18:42:11.143Z",
  "cases": [
+  {
+   "_id": "20261225T184146Z-3eka1t-4",
+   "runId": "20261225T184146Z-3eka1t",
+   "openedAt": "2026-12-25T18:42:11.127Z",
+   "test": "detective signs in and sees the case board",
+   "verdict": "flaky",
+   "confidence": 0.954,
+   "truth": "flaky",
+   "reported": false,
+   "healable": false
+  },
+  {
+   "_id": "20261225T184146Z-3eka1t-3",
+   "runId": "20261225T184146Z-3eka1t",
+   "openedAt": "2026-12-25T18:42:11.127Z",
+   "test": "close a solved case",
+   "verdict": "outdated_test",
+   "confidence": 0.911,
+   "truth": "outdated_test",
+   "reported": false,
+   "healable": false
+  },
+  {
+   "_id": "20261225T184146Z-3eka1t-2",
+   "runId": "20261225T184146Z-3eka1t",
+   "openedAt": "2026-12-25T18:42:11.127Z",
+   "test": "add evidence",
+   "verdict": "flaky",
+   "confidence": 0.992,
+   "truth": "flaky",
+   "reported": false,
+   "healable": false
+  },
+  {
+   "_id": "20261225T184146Z-3eka1t-1",
+   "runId": "20261225T184146Z-3eka1t",
+   "openedAt": "2026-12-25T18:42:11.127Z",
+   "test": "accuse the right suspect",
+   "verdict": "outdated_test",
+   "confidence": 0.967,
+   "truth": "outdated_test",
+   "reported": false,
+   "healable": true
+  },
   {
    "_id": "20261225T102411Z-2ecy03-2",
    "runId": "20261225T102411Z-2ecy03",
@@ -4356,53 +4400,17 @@
    "truth": "flaky",
    "reported": false,
    "healable": false
-  },
-  {
-   "_id": "20261026T202821Z-abw9qc-5",
-   "runId": "20261026T202821Z-abw9qc",
-   "openedAt": "2026-10-26T20:28:54.347Z",
-   "test": "detective signs in and sees the case board",
-   "verdict": "environment",
-   "confidence": 1,
-   "truth": "flaky",
-   "reported": false,
-   "healable": false
-  },
-  {
-   "_id": "20261026T202821Z-abw9qc-4",
-   "runId": "20261026T202821Z-abw9qc",
-   "openedAt": "2026-10-26T20:28:54.347Z",
-   "test": "open a case file",
-   "verdict": "outdated_test",
-   "confidence": 1,
-   "truth": "outdated_test",
-   "reported": false,
-   "healable": true
-  },
-  {
-   "_id": "20261026T202821Z-abw9qc-3",
-   "runId": "20261026T202821Z-abw9qc",
-   "openedAt": "2026-10-26T20:28:54.347Z",
-   "test": "close a solved case",
-   "verdict": "environment",
-   "confidence": 1,
-   "truth": "flaky",
-   "reported": false,
-   "healable": false
-  },
-  {
-   "_id": "20261026T202821Z-abw9qc-2",
-   "runId": "20261026T202821Z-abw9qc",
-   "openedAt": "2026-10-26T20:28:54.347Z",
-   "test": "add evidence",
-   "verdict": "environment",
-   "confidence": 1,
-   "truth": "environment",
-   "reported": false,
-   "healable": false
   }
  ],
  "runs": [
+  {
+   "_id": "20261225T184146Z-3eka1t",
+   "startedAt": "2026-12-25T18:41:46.089Z",
+   "trigger": "schedule",
+   "passed": 1,
+   "failed": 4,
+   "flaky": 0
+  },
   {
    "_id": "20261225T102411Z-2ecy03",
    "startedAt": "2026-12-25T10:24:11.493Z",
