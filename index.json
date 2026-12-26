@@ -1,6 +1,39 @@
 {
- "updatedAt": "2026-12-25T18:42:11.143Z",
+ "updatedAt": "2026-12-26T01:08:16.244Z",
  "cases": [
+  {
+   "_id": "20261226T010750Z-mxnew4-3",
+   "runId": "20261226T010750Z-mxnew4",
+   "openedAt": "2026-12-26T01:08:16.218Z",
+   "test": "open a case file",
+   "verdict": "outdated_test",
+   "confidence": 0.967,
+   "truth": "outdated_test",
+   "reported": false,
+   "healable": true
+  },
+  {
+   "_id": "20261226T010750Z-mxnew4-2",
+   "runId": "20261226T010750Z-mxnew4",
+   "openedAt": "2026-12-26T01:08:16.218Z",
+   "test": "close a solved case",
+   "verdict": "flaky",
+   "confidence": 0.954,
+   "truth": "flaky",
+   "reported": false,
+   "healable": false
+  },
+  {
+   "_id": "20261226T010750Z-mxnew4-1",
+   "runId": "20261226T010750Z-mxnew4",
+   "openedAt": "2026-12-26T01:08:16.218Z",
+   "test": "accuse the right suspect",
+   "verdict": "outdated_test",
+   "confidence": 0.954,
+   "truth": "outdated_test",
+   "reported": false,
+   "healable": true
+  },
   {
    "_id": "20261225T184146Z-3eka1t-4",
    "runId": "20261225T184146Z-3eka1t",
@@ -4367,42 +4400,17 @@
    "truth": "flaky",
    "reported": false,
    "healable": false
-  },
-  {
-   "_id": "20261026T202854Z-pnkktk-3",
-   "runId": "20261026T202854Z-pnkktk",
-   "openedAt": "2026-10-26T20:29:26.996Z",
-   "test": "close a solved case",
-   "verdict": "real_bug",
-   "confidence": 1,
-   "truth": "outdated_test",
-   "reported": false,
-   "healable": false
-  },
-  {
-   "_id": "20261026T202854Z-pnkktk-2",
-   "runId": "20261026T202854Z-pnkktk",
-   "openedAt": "2026-10-26T20:29:26.996Z",
-   "test": "add evidence",
-   "verdict": "environment",
-   "confidence": 1,
-   "truth": "environment",
-   "reported": false,
-   "healable": false
-  },
-  {
-   "_id": "20261026T202854Z-pnkktk-1",
-   "runId": "20261026T202854Z-pnkktk",
-   "openedAt": "2026-10-26T20:29:26.996Z",
-   "test": "accuse the right suspect",
-   "verdict": "environment",
-   "confidence": 1,
-   "truth": "flaky",
-   "reported": false,
-   "healable": false
   }
  ],
  "runs": [
+  {
+   "_id": "20261226T010750Z-mxnew4",
+   "startedAt": "2026-12-26T01:07:50.216Z",
+   "trigger": "schedule",
+   "passed": 2,
+   "failed": 3,
+   "flaky": 0
+  },
   {
    "_id": "20261225T184146Z-3eka1t",
    "startedAt": "2026-12-25T18:41:46.089Z",
