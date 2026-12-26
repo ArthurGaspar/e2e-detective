@@ -1,6 +1,17 @@
 {
- "updatedAt": "2026-12-26T01:08:16.244Z",
+ "updatedAt": "2026-12-26T09:51:37.354Z",
  "cases": [
+  {
+   "_id": "20261226T095127Z-316t5l-1",
+   "runId": "20261226T095127Z-316t5l",
+   "openedAt": "2026-12-26T09:51:37.336Z",
+   "test": "add evidence",
+   "verdict": "flaky",
+   "confidence": 0.991,
+   "truth": "flaky",
+   "reported": false,
+   "healable": false
+  },
   {
    "_id": "20261226T010750Z-mxnew4-3",
    "runId": "20261226T010750Z-mxnew4",
@@ -4389,20 +4400,17 @@
    "truth": "outdated_test",
    "reported": false,
    "healable": false
-  },
-  {
-   "_id": "20261026T202854Z-pnkktk-4",
-   "runId": "20261026T202854Z-pnkktk",
-   "openedAt": "2026-10-26T20:29:26.996Z",
-   "test": "open a case file",
-   "verdict": "environment",
-   "confidence": 1,
-   "truth": "flaky",
-   "reported": false,
-   "healable": false
   }
  ],
  "runs": [
+  {
+   "_id": "20261226T095127Z-316t5l",
+   "startedAt": "2026-12-26T09:51:27.443Z",
+   "trigger": "schedule",
+   "passed": 4,
+   "failed": 0,
+   "flaky": 1
+  },
   {
    "_id": "20261226T010750Z-mxnew4",
    "startedAt": "2026-12-26T01:07:50.216Z",
